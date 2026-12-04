@@ -23,7 +23,7 @@ El brillo es opcional porque algunos equipos o pantallas no reportan un valor co
 
 1. **Implementado:** objeto de telemetría opcional en las respuestas de estado autenticadas del protocolo v3; los payloads antiguos siguen decodificándose y los clientes anteriores pueden ignorar los campos añadidos.
 2. **Recolectores iniciales implementados:** CPU, memoria física y almacenamiento del volumen personal en macOS; CPU, memoria física, unidad del sistema y tasas agregadas de red en Windows.
-3. **Siguiente:** historial limitado, controles de muestreo, metadatos de origen, política de vigencia y privacidad.
+3. **Implementado:** el panel iOS conserva en memoria una ventana móvil de hasta 60 muestras del host y dibuja gráficas compactas de CPU, memoria, almacenamiento y red. El historial no se persiste. **Siguiente:** muestreo configurable, metadatos de origen, política de vigencia y privacidad.
 4. **Siguiente:** adaptadores de GPU (incluido AMD cuando sea compatible) y sensores de temperatura; no mostrar valores hasta disponer de un proveedor fiable.
 5. **Implementado:** tráfico de red en macOS mediante contadores de interfaces activas que no sean loopback. **Siguiente:** gráficas nativas, alertas, frecuencia configurable y acciones de Atajos/App Intents.
 6. **Implementado en este incremento:** etiquetas EN/ES y pruebas de compatibilidad para estados antiguos y campos opcionales de telemetría.
