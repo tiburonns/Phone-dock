@@ -31,3 +31,20 @@ El brillo es opcional porque algunos equipos o pantallas no reportan un valor co
 ## Estado de validación
 
 Los cambios de código fuente se guardan en una rama de funcionalidad. En este entorno no se ha ejecutado una compilación Xcode correcta, simulador, dispositivo físico ni prueba integral con los agentes. Este incremento no debe considerarse listo para TestFlight.
+
+
+## Integración nativa de iOS más allá del cliente Android
+
+La app de iOS ahora expone un App Shortcut y una frase de Siri para abrir el panel nativo. El intent solo cambia la pantalla de destino al abrir la app; no envía comandos remotos ni evita el emparejamiento. Phone Dock consume la solicitud al volver a primer plano y selecciona la pestaña Panel.
+
+Oportunidades específicas de iOS para evaluar cuando exista telemetría:
+
+- App Intents para acciones remotas seguras (silenciar, abrir una acción guardada o cambiar de perfil), siempre verificando el emparejamiento.
+- Widgets de pantalla de inicio y bloqueo con último estado conocido, indicador de antigüedad y enlaces profundos; no deben aparentar actualizaciones en vivo cuando iOS suspende la app.
+- Automatizaciones de Atajos para eventos de conexión, perfiles y macros confirmadas por el usuario.
+- Filtros de Concentración para cambiar diseños según trabajo, juegos, streaming o reuniones.
+- Gráficas nativas, hápticos, acciones de accesibilidad y resúmenes de VoiceOver.
+- Historial local del portapapeles con activación voluntaria, retención limitada y exclusiones por app.
+- Espacios de trabajo con varios ordenadores y diagnóstico de calidad de conexión.
+
+Son candidatos de la hoja de ruta, no funciones ya publicadas. La telemetría en segundo plano y las notificaciones remotas requieren un diseño separado: iOS no permite que una app normal mantenga un socket LAN permanente mientras está suspendida.
