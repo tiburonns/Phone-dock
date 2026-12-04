@@ -73,8 +73,10 @@ internal static class HostTelemetry
     {
         try
         {
-            var drive = DriveInfo.GetDrives().FirstOrDefault(d => d.IsReady && d.DriveType == DriveType.Fixed);
-            if (drive is null) return (null, null);
+            var systemRoot = Path.GetPathRoot(Environment.SystemDirectory);
+            if (string.IsNullOrWhiteSpace(systemRoot)) return (null, null);
+            var drive = new DriveInfo(systemRoot);
+            if (!drive.IsReady || drive.DriveType != DriveType.Fixed) return (null, null);
             var total = (ulong)drive.TotalSize;
             var free = (ulong)drive.AvailableFreeSpace;
             return (total >= free ? total - free : null, total);
