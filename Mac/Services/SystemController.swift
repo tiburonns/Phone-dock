@@ -311,8 +311,8 @@ final class HostTelemetryCollector {
 
         let elapsed = now - previous.uptime
         return (
-            Double(received - previous.received) / elapsed,
-            Double(transmitted - previous.transmitted) / elapsed
+            SystemTelemetry.bytesPerSecond(current: received, previous: previous.received, elapsed: elapsed),
+            SystemTelemetry.bytesPerSecond(current: transmitted, previous: previous.transmitted, elapsed: elapsed)
         )
     }
 
