@@ -31,3 +31,20 @@ Brightness remains optional because some computers/displays do not report a cont
 ## Validation status
 
 Source-level changes are committed on the feature branch. A successful Xcode build, simulator run, physical-device run and end-to-end agent test have not been performed in this environment. Do not treat this increment as a TestFlight-ready release.
+
+
+## iOS-native integration beyond the Android client
+
+The iOS app now exposes an App Shortcut / Siri phrase to open the native dashboard. The intent only changes the requested launch destination; it does not send a remote command or bypass pairing. The app consumes the request when it becomes active and selects the Dashboard tab.
+
+Additional iOS-first opportunities to evaluate after telemetry is available:
+
+- App Intents for safe remote actions (mute, launch a saved action, switch a profile) with explicit pairing checks.
+- Home Screen and Lock Screen widgets for last-known state, freshness indicators and deep links; widgets must not imply live updates while iOS suspends the app.
+- Shortcuts automations for connection events, named profiles and user-confirmed macros.
+- Focus filters to switch dashboard layouts for work, gaming, streaming or meetings.
+- Native charts, haptics, accessibility actions and VoiceOver summaries.
+- Local clipboard history with opt-in, retention limits and per-app exclusions.
+- Multi-computer workspaces, per-host dashboards and connection-quality diagnostics.
+
+These are roadmap candidates, not shipped capabilities. Background telemetry and remote notifications need a separate design because iOS does not permit an ordinary app to keep a permanent LAN socket alive while suspended.
