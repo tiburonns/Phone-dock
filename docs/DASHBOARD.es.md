@@ -75,3 +75,5 @@ El panel Android original cubre bastante más que la monitorización. Este inven
 - Terminar procesos, aprobar solicitudes de IA, ejecutar macros y otras acciones sensibles requieren confirmación clara y una lista permitida acotada.
 - Las integraciones opcionales deben activarse voluntariamente; guardar tokens en el almacén seguro de cada plataforma y nunca exponer secretos al contenido web del teléfono.
 - Probar reconexión LAN, varios hosts, suspensión/reactivación de iOS, consumo de batería, límites de memoria e interoperabilidad en ambas plataformas de escritorio.
+
+El panel sigue disponible en ambas orientaciones del iPad. La vista Quick Dock de pantalla completa en horizontal se conserva solo para iPhone, para que al girar la tablet no desaparezca el panel.
