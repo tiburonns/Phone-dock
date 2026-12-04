@@ -304,3 +304,6 @@
 
 "Connect to view volume" = "Conecta para ver el volumen";
 "Connect to view brightness" = "Conecta para ver el brillo";
+
+"Open %@ dashboard" = "Abrir el panel de %@";
+"Show my computer dashboard in %@" = "Mostrar el panel de mi ordenador en %@";
