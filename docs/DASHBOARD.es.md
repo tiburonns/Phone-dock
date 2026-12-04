@@ -1,0 +1,33 @@
+# Panel nativo
+
+El panel nativo de Phone Dock añade una superficie de información en iOS/iPadOS junto a las pestañas Dock y Controls. No sustituye la conexión actual ni incrusta el panel web de Android de PhoneBox.
+
+## Tarjetas disponibles en este incremento
+
+- Estado y detalle de conexión.
+- Aplicación activa reportada por el ordenador emparejado.
+- Volumen actual y acción para silenciar/activar sonido.
+- Brillo cuando el ordenador informa un valor.
+- Hasta tres aplicaciones recientes, con acciones para abrirlas.
+- Accesos rápidos para copiar, pegar, minimizar y pantalla completa.
+
+El panel está construido con SwiftUI y utiliza el protocolo autenticado v3 de Phone Dock. No añade un segundo sistema de emparejamiento, dependencia de WebView, servicios en la nube ni permisos nuevos. La visibilidad y el orden de los widgets se guardan localmente en iPhone/iPad.
+
+## Límites actuales de los datos
+
+El modelo compartido actual solo transporta volumen, silencio, brillo y aplicación en primer plano. Todavía no expone uso de CPU/GPU, temperaturas, presión de memoria, estado de discos, tráfico de red, lista de procesos, sesiones de programación con IA ni telemetría histórica. Esos datos no deben mostrarse como métricas en vivo hasta que los agentes de escritorio los recopilen y una extensión versionada del protocolo los transporte.
+
+El brillo es opcional porque algunos equipos o pantallas no reportan un valor controlable. Las apps recientes solo están disponibles cuando el companion de escritorio las devuelve.
+
+## Siguientes incrementos técnicos
+
+1. Definir una instantánea de telemetría versionada y negociación de capacidades sin romper clientes del protocolo v3.
+2. Añadir recolectores para macOS mediante APIs compatibles y para Windows mediante contadores de rendimiento e interfaces documentadas de proveedores de hardware.
+3. Añadir buffers históricos limitados, política de muestreo, marcas de datos obsoletos y controles de privacidad.
+4. Añadir adaptadores de proveedores GPU (incluido AMD cuando sea compatible), sin asumir que todas las GPU exponen los mismos sensores.
+5. Añadir gráficas nativas, reglas de alertas, frecuencias configurables y acciones de Shortcuts/App Intents.
+6. Añadir traducciones y pruebas automatizadas de modelos/UI antes de promover el panel fuera de preview.
+
+## Estado de validación
+
+Los cambios de código fuente se guardan en una rama de funcionalidad. En este entorno no se ha ejecutado una compilación Xcode correcta, simulador, dispositivo físico ni prueba integral con los agentes. Este incremento no debe considerarse listo para TestFlight.

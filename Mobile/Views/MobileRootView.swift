@@ -2,6 +2,7 @@ import SwiftUI
 
 enum MobileTab: Hashable {
     case bar
+    case dashboard
     case controls
     case devices
     case settings
@@ -59,6 +60,9 @@ struct MobileRootView: View {
             NavigationStack { DeckView() }
                 .tabItem { Label("Dock", systemImage: "square.grid.2x2.fill") }
                 .tag(MobileTab.bar)
+            NavigationStack { MobileDashboardView() }
+                .tabItem { Label(localized("Dashboard"), systemImage: "rectangle.grid.2x2.fill") }
+                .tag(MobileTab.dashboard)
             NavigationStack { ControlCenterView() }
                 .tabItem { Label("Controls", systemImage: "slider.horizontal.3") }
                 .tag(MobileTab.controls)

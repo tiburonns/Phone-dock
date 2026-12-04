@@ -18,6 +18,10 @@ Windows es todavía una preview: la interoperabilidad del protocolo está cubier
 
 iPhone/iPad, Mac y Windows admiten **Seguir sistema**, **English** y **Español**. La preferencia se guarda por dispositivo y no reinicia Dock, navegación, apariencia ni credenciales de pairing.
 
+## Preview del panel nativo
+
+La rama `feat/phonebox-native-dashboard` incorpora un panel SwiftUI configurable con tarjetas de conexión, app activa, volumen, brillo, apps recientes y acciones rápidas. Reutiliza el protocolo autenticado v3 y los agentes existentes. Todavía no implementa sensores CPU/GPU, temperaturas, telemetría de memoria/disco/red, gráficas históricas ni integraciones de programación con IA. Consulta [el alcance del panel](docs/DASHBOARD.es.md). Esta rama aún no ha superado una compilación Xcode ni validación en dispositivo.
+
 ## Funciones actuales
 
 - Quick Dock horizontal de tres páginas con acciones, emojis y controles.

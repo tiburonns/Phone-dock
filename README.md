@@ -44,6 +44,10 @@ Open **Settings → Bugs, comments & suggestions** on iPhone/iPad or Mac to prep
 
 The current `main` branch is **0.3.5 (build 7)** and uses authenticated wire protocol **v3** with stable Keychain-backed client IDs plus a persistent authenticated host identity on macOS and Windows. Build/update the iPhone/iPad and desktop companion from the same revision when testing `main`. The published 0.3.3 downloads remain unchanged.
 
+## Native dashboard preview
+
+A new SwiftUI dashboard is being developed on the `feat/phonebox-native-dashboard` branch. It adds configurable native cards for connection status, active app, volume, brightness, recent apps and quick actions. It reuses authenticated protocol v3 and the existing desktop agents. CPU/GPU sensors, temperatures, memory/disk/network telemetry, historical charts and AI-coding integrations are not implemented yet; see [the dashboard scope](docs/DASHBOARD.md). This branch has not yet passed an Xcode build or device validation.
+
 ## Included now
 
 - Rotate iPhone or iPad horizontally for a focused three-page controller: icon-only Quick Dock in the center, frequently used emojis to the right-swipe side, and copy/window actions plus volume and brightness to the left-swipe side. Emoji order adapts locally to usage; portrait navigation remains unchanged.
