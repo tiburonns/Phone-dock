@@ -26,6 +26,8 @@ final class SystemController {
         }
     }
 
+    private let telemetryCollector = HostTelemetryCollector()
+
     func execute(_ command: RemoteCommand) async throws {
         switch command {
         case .launchApp(let bundleIdentifier), .launchNewInstance(let bundleIdentifier):
@@ -65,7 +67,8 @@ final class SystemController {
             volume: (try? readVolume()) ?? 0,
             isMuted: (try? readMuted()) ?? false,
             brightness: try? readBrightness(),
-            frontmostApplication: NSWorkspace.shared.frontmostApplication?.localizedName
+            frontmostApplication: NSWorkspace.shared.frontmostApplication?.localizedName,
+            telemetry: telemetryCollector.sample()
         )
     }
 
