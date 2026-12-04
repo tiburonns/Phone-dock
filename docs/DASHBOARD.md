@@ -77,3 +77,7 @@ The source project’s Android panel covers more than a monitoring dashboard. Th
 - Test LAN reconnect, multiple hosts, suspended/resumed iOS behavior, battery impact, memory limits and protocol interoperability on both desktop platforms.
 
 The dashboard remains available in both orientations on iPad. The existing landscape Quick Dock takeover is retained for iPhone only, so it does not hide the iPad dashboard when the tablet is rotated.
+
+## Reference project
+
+Feature research is based on the public [PhoneBox repository](https://github.com/ersinkoc/phonebox). This Phone Dock implementation is native SwiftUI and reuses Phone Dock's own protocol, agents, visual identity and security model; it does not embed or copy PhoneBox's Android panel assets.
