@@ -5,6 +5,7 @@ struct MacState: Codable, Equatable, Sendable {
     var isMuted: Bool
     var brightness: Double?
     var frontmostApplication: String?
+    var telemetry: SystemTelemetry? = nil
 
     static let placeholder = MacState(volume: 0.5, isMuted: false, brightness: 0.7, frontmostApplication: nil)
 }
