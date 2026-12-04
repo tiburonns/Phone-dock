@@ -39,7 +39,7 @@ Record device/OS/build revision and pass/fail results for each hardware-dependen
 - On iPhone portrait, verify Dock, Dashboard, Controls, Devices and Settings tabs remain reachable.
 - Rotate iPhone to landscape and confirm the existing landscape Quick Dock still appears.
 - On iPad, verify Dashboard remains available in portrait and landscape.
-- Pair with a Mac and verify connection, active app, audio, brightness, recent apps and quick actions reflect host data.
+- Disconnect and confirm placeholder values are not presented as live volume/brightness; remote actions are disabled.
 - Disconnect and confirm placeholder values are not presented as live volume/brightness; remote actions are disabled.
 - Toggle every widget individually, verify at least one must remain visible, reorder cards and relaunch to confirm local persistence.
 - Verify mute/unmute, brightness step controls, recent-app launch, copy/paste, minimize and full-screen actions.
