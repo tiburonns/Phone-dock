@@ -39,6 +39,10 @@ Registra dispositivo, OS, revisión/build y resultado por ruta dependiente de ha
 - Gira el iPhone a horizontal y confirma que continúa apareciendo el Quick Dock horizontal existente.
 - En iPad, confirma que el Panel sigue disponible en vertical y horizontal.
 - Empareja con una Mac y verifica conexión, app activa, audio, brillo, apps recientes y acciones rápidas.
+- Empareja con hosts macOS y Windows y verifica CPU, memoria y almacenamiento del volumen del sistema; comprueba el tráfico de red en ambos después de una segunda muestra.
+- Confirma que la primera muestra de CPU/red aparezca como no disponible, no como cero, y que reinicios de contadores o cambios de interfaz no generen tasas negativas.
+- Mantén abierto el panel durante más de 60 actualizaciones; verifica que las gráficas se desplacen dentro de una ventana limitada y que el historial se reinicie al recrear la vista.
+- Espera más de 15 segundos sin una muestra nueva y confirma que aparezca el indicador de datos desactualizados.
 - Desconecta y confirma que los valores de ejemplo no se presenten como volumen/brillo en vivo y que las acciones remotas queden deshabilitadas.
 - Activa/desactiva cada widget, confirma que siempre quede al menos uno, cambia el orden y reinicia para verificar persistencia local.
 - Prueba silenciar/activar sonido, pasos de brillo, abrir apps recientes, copy/paste, minimizar y pantalla completa.
