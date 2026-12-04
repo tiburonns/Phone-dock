@@ -81,3 +81,5 @@ El panel sigue disponible en ambas orientaciones del iPad. La vista Quick Dock d
 ## Proyecto de referencia
 
 La investigación de funciones toma como referencia el repositorio público [PhoneBox](https://github.com/ersinkoc/phonebox). Esta implementación de Phone Dock es nativa en SwiftUI y reutiliza el protocolo, agentes, identidad visual y modelo de seguridad propios de Phone Dock; no incrusta ni copia los assets del panel Android de PhoneBox.
+
+En iPhone, Quick Dock horizontal sigue siendo la vista predeterminada. Si el Panel ya está seleccionado (o se abre mediante Siri), el panel nativo permanece visible al girar el dispositivo.
