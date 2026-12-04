@@ -15,7 +15,7 @@ El panel está construido con SwiftUI y utiliza el protocolo autenticado v3 de P
 
 ## Límites actuales de los datos
 
-El estado compartido ahora incluye un objeto opcional `telemetry` dentro de la respuesta autenticada v3. Los clientes anteriores pueden ignorar los campos JSON adicionales y el nuevo modelo iOS sigue decodificando estados antiguos que no incluyan telemetría. Los recolectores actuales informan uso de CPU, memoria física y volumen del directorio personal en macOS; Windows informa CPU, memoria física, unidad del sistema y tráfico agregado de red. El porcentaje de CPU requiere una segunda muestra. El uso de GPU y las temperaturas se marcan explícitamente como no disponibles en ambas plataformas; las tasas de red todavía no están disponibles en macOS. Los datos ausentes permanecen como `null`, sin inventar valores. El panel marca como desactualizadas las muestras de más de 15 segundos.
+El estado compartido ahora incluye un objeto opcional `telemetry` dentro de la respuesta autenticada v3. Los clientes anteriores pueden ignorar los campos JSON adicionales y el nuevo modelo iOS sigue decodificando estados antiguos que no incluyan telemetría. Los recolectores actuales informan uso de CPU, memoria física y volumen del directorio personal en macOS; Windows informa CPU, memoria física, unidad del sistema y tráfico agregado de red. El porcentaje de CPU requiere una segunda muestra. El uso de GPU y las temperaturas se marcan explícitamente como no disponibles en ambas plataformas; macOS recopila tasas de red a partir de contadores de interfaces activas que no sean loopback; la primera muestra establece la referencia y no presenta una tasa. Los datos ausentes permanecen como `null`, sin inventar valores. El panel marca como desactualizadas las muestras de más de 15 segundos.
 
 El brillo es opcional porque algunos equipos o pantallas no reportan un valor controlable. Las apps recientes solo están disponibles cuando el companion de escritorio las devuelve.
 
@@ -25,7 +25,7 @@ El brillo es opcional porque algunos equipos o pantallas no reportan un valor co
 2. **Recolectores iniciales implementados:** CPU, memoria física y almacenamiento del volumen personal en macOS; CPU, memoria física, unidad del sistema y tasas agregadas de red en Windows.
 3. **Siguiente:** historial limitado, controles de muestreo, metadatos de origen, política de vigencia y privacidad.
 4. **Siguiente:** adaptadores de GPU (incluido AMD cuando sea compatible) y sensores de temperatura; no mostrar valores hasta disponer de un proveedor fiable.
-5. **Siguiente:** contadores de red en macOS, gráficas nativas, alertas, frecuencia configurable y acciones de Atajos/App Intents.
+5. **Implementado:** tráfico de red en macOS mediante contadores de interfaces activas que no sean loopback. **Siguiente:** gráficas nativas, alertas, frecuencia configurable y acciones de Atajos/App Intents.
 6. **Implementado en este incremento:** etiquetas EN/ES y pruebas de compatibilidad para estados antiguos y campos opcionales de telemetría.
 
 ## Estado de validación
