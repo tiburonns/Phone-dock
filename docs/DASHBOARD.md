@@ -15,7 +15,7 @@ The dashboard is built with SwiftUI and uses the existing authenticated Phone Do
 
 ## Current data boundary
 
-The shared state now carries an optional `telemetry` object inside the existing authenticated v3 state response. Older clients can ignore the additional JSON fields, and the new iOS model still decodes older host states that omit telemetry. The current collectors report CPU utilization, physical memory use and the home/system volume on macOS; Windows reports CPU, physical memory, the system drive and aggregate network throughput. CPU utilization needs a second sample before a percentage is available. GPU utilization and temperatures are explicitly unavailable on both platforms; network rates are currently unavailable on macOS. Missing samples remain `null` rather than being fabricated. The dashboard marks samples older than 15 seconds as stale.
+The shared state now carries an optional `telemetry` object inside the existing authenticated v3 state response. Older clients can ignore the additional JSON fields, and the new iOS model still decodes older host states that omit telemetry. The current collectors report CPU utilization, physical memory use and the home/system volume on macOS; Windows reports CPU, physical memory, the system drive and aggregate network throughput. CPU utilization needs a second sample before a percentage is available. GPU utilization and temperatures are explicitly unavailable on both platforms; macOS network rates are collected from active non-loopback interface byte counters after a baseline sample; the first sample is intentionally unavailable. Missing samples remain `null` rather than being fabricated. The dashboard marks samples older than 15 seconds as stale.
 
 Brightness remains optional because some computers/displays do not report a controllable value. Recent apps are only available when the desktop companion returns them.
 
@@ -25,7 +25,7 @@ Brightness remains optional because some computers/displays do not report a cont
 2. **Initial collectors implemented:** macOS CPU, physical memory and home-volume storage; Windows CPU, physical memory, system-drive storage and aggregate network rates.
 3. **Next:** bounded history, sampling controls, source metadata, freshness policy and privacy controls.
 4. **Next:** GPU-provider adapters (including AMD where supported) and temperature sensors; report unavailable until a reliable provider exists.
-5. **Next:** macOS network counters, native charts, alert rules, configurable refresh rates and Shortcuts/App Intents actions.
+5. **Implemented:** macOS network throughput from active non-loopback interfaces. **Next:** native charts, alert rules, configurable refresh rates and Shortcuts/App Intents actions.
 6. **Implemented in this increment:** English/Spanish labels and compatibility tests for legacy state payloads and optional telemetry fields.
 
 ## Validation status
