@@ -122,10 +122,12 @@ enum DashboardWidget: String, CaseIterable, Identifiable, Codable {
 final class DashboardLayoutStore: ObservableObject {
     private let storageKey = "phoneDock.dashboard.visibleWidgets.v1"
     private let orderKey = "phoneDock.dashboard.widgetOrder.v1"
+    private let defaults: UserDefaults
 
     @Published private(set) var visibleWidgets: [DashboardWidget]
 
     init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         let savedOrder = (defaults.stringArray(forKey: orderKey) ?? [])
             .compactMap(DashboardWidget.init(rawValue:))
         let ordered = savedOrder + DashboardWidget.allCases.filter { !savedOrder.contains($0) }
@@ -157,9 +159,9 @@ final class DashboardLayoutStore: ObservableObject {
     }
 
     private func persist() {
-        UserDefaults.standard.set(visibleWidgets.map(\.rawValue), forKey: storageKey)
+        defaults.set(visibleWidgets.map(\.rawValue), forKey: storageKey)
         let completeOrder = visibleWidgets + DashboardWidget.allCases.filter { !visibleWidgets.contains($0) }
-        UserDefaults.standard.set(completeOrder.map(\.rawValue), forKey: orderKey)
+        defaults.set(completeOrder.map(\.rawValue), forKey: orderKey)
     }
 }
 
