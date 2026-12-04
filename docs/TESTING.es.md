@@ -45,3 +45,5 @@ Registra dispositivo, OS, revisión/build y resultado por ruta dependiente de ha
 - Prueba la frase App Shortcut con Siri y la app Atajos, tanto con la app cerrada como abierta; debe navegar al Panel sin enviar comandos remotos ni evitar el pairing.
 - Cambia entre English, Español y Seguir sistema; valida textos y etiquetas de accesibilidad.
 - Revisa Dynamic Type, VoiceOver, alturas compactas de iPhone, anchos redimensionables de iPad y apariencia clara/oscura.
+
+- Selecciona Panel en vertical, gira el iPhone a horizontal y confirma que el Panel permanece visible; selecciona Dock y confirma que vuelve el Quick Dock horizontal.
