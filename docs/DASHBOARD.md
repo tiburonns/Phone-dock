@@ -21,12 +21,12 @@ Brightness remains optional because some computers/displays do not report a cont
 
 ## Next engineering increments
 
-1. Define a versioned telemetry snapshot and capability negotiation without breaking protocol v3 clients.
-2. Add macOS collectors using supported APIs and Windows collectors using documented performance counters / hardware-provider interfaces.
-3. Add bounded history buffers, sampling policy, stale-data timestamps and privacy controls.
-4. Add GPU-provider adapters (including AMD where supported) rather than assuming every GPU exposes the same sensors.
-5. Add native charts, alert rules, configurable refresh rates and Shortcuts/App Intents actions.
-6. Add localization entries and automated UI/model tests before promoting the dashboard from preview.
+1. **Implemented:** add an optional telemetry object to authenticated protocol v3 state responses; older payloads still decode and older clients can ignore the added fields.
+2. **Initial collectors implemented:** macOS CPU, physical memory and home-volume storage; Windows CPU, physical memory, system-drive storage and aggregate network rates.
+3. **Next:** bounded history, sampling controls, source metadata, freshness policy and privacy controls.
+4. **Next:** GPU-provider adapters (including AMD where supported) and temperature sensors; report unavailable until a reliable provider exists.
+5. **Next:** macOS network counters, native charts, alert rules, configurable refresh rates and Shortcuts/App Intents actions.
+6. **Implemented in this increment:** English/Spanish labels and compatibility tests for legacy state payloads and optional telemetry fields.
 
 ## Validation status
 
