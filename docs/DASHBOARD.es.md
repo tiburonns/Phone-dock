@@ -30,7 +30,7 @@ El brillo es opcional porque algunos equipos o pantallas no reportan un valor co
 
 ## Estado de validación
 
-Los cambios de código fuente se guardan en una rama de funcionalidad. En este entorno no se ha ejecutado una compilación Xcode correcta, simulador, dispositivo físico ni prueba integral con los agentes. Este incremento no debe considerarse listo para TestFlight.
+CI pasó en la revisión `76bdf141`: regeneración XcodeGen, pruebas del núcleo macOS, compilaciones Release de iOS Simulator e iPhoneOS, compilación Release de macOS, pruebas/compilación de Windows e interoperabilidad del protocolo. Los ajustes posteriores de rotación iPad/iPhone, valores offline y localización esperan una nueva ejecución de CI. Todavía no se ha validado en un iPhone/iPad físico ni con una prueba integral de los agentes. Este incremento no debe considerarse listo para TestFlight.
 
 
 ## Integración nativa de iOS más allá del cliente Android
