@@ -6,12 +6,11 @@ final class HostTelemetryCollector {
     private var previousCPUTicks: (idle: UInt64, total: UInt64)?
 
     func sample() -> SystemTelemetry {
-        let now = Date()
         let cpu = cpuUsage()
         let memory = memoryUsage()
         let disk = diskUsage()
         return SystemTelemetry(
-            sampledAt: now,
+            sampledAt: Int64(Date().timeIntervalSince1970),
             cpuUsagePercent: cpu,
             memoryUsedBytes: memory.used,
             memoryTotalBytes: memory.total,
