@@ -30,7 +30,7 @@ Brightness remains optional because some computers/displays do not report a cont
 
 ## Validation status
 
-CI passed on source revision `76bdf141` for XcodeGen project regeneration, macOS core tests, iOS Simulator and iPhoneOS Release builds, macOS Release build, Windows core/build and protocol interoperability. Later refinements to iPad/iPhone rotation, offline placeholders and localization are awaiting a fresh CI run. No physical iPhone/iPad or end-to-end host validation has been performed. Do not treat this increment as TestFlight-ready.
+CI passed on an earlier revision for XcodeGen, macOS tests, iOS/macOS Release builds, Windows and protocol interoperability. The current telemetry revision's CI is queued/in progress; these changes are not claimed as compiled until that run completes. No physical iPhone/iPad or end-to-end macOS/Windows host validation has been performed. Do not treat this increment as TestFlight-ready.
 
 
 ## iOS-native integration beyond the Android client
