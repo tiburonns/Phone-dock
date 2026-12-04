@@ -97,7 +97,7 @@ struct MobileRootView: View {
 import Foundation
 import Combine
 
-enum DashboardWidget: String, CaseIterable, Identifiable, Codable {
+enum DashboardWidget: String, CaseIterable, Identifiable, Codable, Hashable {
     case connection
     case activeApplication
     case audio
