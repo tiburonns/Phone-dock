@@ -301,3 +301,6 @@
 "Open Phone Dock Dashboard" = "Abrir panel de Phone Dock";
 "Opens the native computer dashboard in Phone Dock." = "Abre el panel nativo del ordenador en Phone Dock.";
 "Open Dashboard" = "Abrir panel";
+
+"Connect to view volume" = "Conecta para ver el volumen";
+"Connect to view brightness" = "Conecta para ver el brillo";
