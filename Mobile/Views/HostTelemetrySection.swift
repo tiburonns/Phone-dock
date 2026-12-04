@@ -13,7 +13,7 @@ struct HostTelemetrySection: View {
                     .font(.headline)
                 Spacer()
                 if let telemetry {
-                    let stale = Date().timeIntervalSince(telemetry.sampledAt) > 15
+                    let stale = Date().timeIntervalSince1970 - Double(telemetry.sampledAt) > 15
                     Text(stale ? localized("Stale") : localized("Live"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(stale ? .orange : .green)
@@ -30,9 +30,10 @@ struct HostTelemetrySection: View {
                     metricCard("Memory", symbol: "memorychip", value: memoryText(used: telemetry.memoryUsedBytes, total: telemetry.memoryTotalBytes))
                     metricCard("Storage", symbol: "internaldrive", value: memoryText(used: telemetry.diskUsedBytes, total: telemetry.diskTotalBytes))
                     metricCard("Network", symbol: "network", value: networkText(receive: telemetry.networkReceiveBytesPerSecond, transmit: telemetry.networkTransmitBytesPerSecond))
-                    metricCard("GPU", symbol: "gpu", value: percentage(telemetry.gpuUsagePercent))
+                    metricCard("GPU", symbol: "cpu", value: percentage(telemetry.gpuUsagePercent))
                 }
-                Text(localizedFormat("Last sample: %@", telemetry.sampledAt.formatted(date: .omitted, time: .standard)))
+                let sampledAt = Date(timeIntervalSince1970: Double(telemetry.sampledAt))
+                Text(localizedFormat("Last sample: %@", sampledAt.formatted(date: .omitted, time: .standard)))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             } else {
@@ -59,7 +60,7 @@ struct HostTelemetrySection: View {
         }
         .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
         .padding(10)
-        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     private func percentage(_ value: Double?) -> String {
