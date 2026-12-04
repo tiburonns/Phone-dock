@@ -46,7 +46,7 @@ The current `main` branch is **0.3.5 (build 7)** and uses authenticated wire pro
 
 ## Native dashboard preview
 
-A new SwiftUI dashboard is being developed on the `feat/phonebox-native-dashboard` branch. It adds configurable native cards for connection status, active app, volume, brightness, recent apps and quick actions, plus a live telemetry section. macOS currently reports CPU, memory and home-volume storage; Windows reports CPU, memory, system-drive storage and aggregate network throughput. GPU and temperature sensors remain unavailable, and macOS network throughput is not yet collected. Telemetry is an optional field in authenticated protocol v3 state responses, preserving compatibility with older state payloads. See [the dashboard scope](docs/DASHBOARD.md). CI and physical-device validation for the latest telemetry changes are pending.
+A new SwiftUI dashboard is being developed on the `feat/phonebox-native-dashboard` branch. It adds configurable native cards for connection status, active app, volume, brightness, recent apps and quick actions, plus a live telemetry section. macOS currently reports CPU, memory and home-volume storage; Windows reports CPU, memory, system-drive storage and aggregate network throughput. GPU and temperature sensors remain unavailable, and macOS now collects network throughput from active non-loopback interfaces. Telemetry is an optional field in authenticated protocol v3 state responses, preserving compatibility with older state payloads. See [the dashboard scope](docs/DASHBOARD.md). CI and physical-device validation for the latest telemetry changes are pending.
 
 ## Included now
 
