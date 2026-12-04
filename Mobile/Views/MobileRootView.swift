@@ -271,9 +271,15 @@ struct MobileDashboardView: View {
             }
         case .audio:
             DashboardCard(title: widget.title, symbol: widget.symbol) {
-                Text("\(Int(connection.macState.volume * 100))%")
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .monospacedDigit()
+                if connection.isConnected {
+                    Text("\(Int(connection.macState.volume * 100))%")
+                        .font(.system(size: 30, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                } else {
+                    Text(localized("Connect to view volume"))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                }
                 Button {
                     connection.perform(.setMuted(!connection.macState.isMuted))
                 } label: {
@@ -288,7 +294,7 @@ struct MobileDashboardView: View {
             }
         case .display:
             DashboardCard(title: widget.title, symbol: widget.symbol) {
-                if let brightness = connection.macState.brightness {
+                if connection.isConnected, let brightness = connection.macState.brightness {
                     Text("\(Int(brightness * 100))%")
                         .font(.system(size: 30, weight: .bold, design: .rounded))
                         .monospacedDigit()
@@ -307,6 +313,10 @@ struct MobileDashboardView: View {
                         .buttonStyle(.bordered)
                     }
                     .disabled(!connection.isConnected)
+                } else if !connection.isConnected {
+                    Text(localized("Connect to view brightness"))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
                 } else {
                     Text(localized("Brightness unavailable"))
                         .font(.subheadline.weight(.medium))
