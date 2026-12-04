@@ -281,3 +281,6 @@
 
 "Connect to view volume" = "Connect to view volume";
 "Connect to view brightness" = "Connect to view brightness";
+
+"Open %@ dashboard" = "Open %@ dashboard";
+"Show my computer dashboard in %@" = "Show my computer dashboard in %@";
