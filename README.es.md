@@ -20,7 +20,7 @@ iPhone/iPad, Mac y Windows admiten **Seguir sistema**, **English** y **Español*
 
 ## Preview del panel nativo
 
-La rama `feat/phonebox-native-dashboard` incorpora un panel SwiftUI configurable con tarjetas de conexión, app activa, volumen, brillo, apps recientes y acciones rápidas. Reutiliza el protocolo autenticado v3 y los agentes existentes. Todavía no implementa sensores CPU/GPU, temperaturas, telemetría de memoria/disco/red, gráficas históricas ni integraciones de programación con IA. Consulta [el alcance del panel](docs/DASHBOARD.es.md). La validación CI inicial pasó para simulador, iPhoneOS y builds de escritorio en una revisión anterior; los ajustes posteriores esperan una nueva ejecución de CI. La validación en dispositivos físicos sigue pendiente.
+La rama `feat/phonebox-native-dashboard` incorpora un panel SwiftUI configurable con tarjetas de conexión, app activa, volumen, brillo, apps recientes y acciones rápidas, además de una sección de telemetría en vivo. macOS informa CPU, memoria y almacenamiento del volumen del directorio personal; Windows informa CPU, memoria, almacenamiento de la unidad del sistema y tráfico agregado de red. Los sensores de GPU y temperatura siguen no disponibles, y macOS todavía no recopila tráfico de red. La telemetría es un campo opcional en las respuestas de estado autenticadas del protocolo v3 para conservar compatibilidad con estados antiguos. Consulta [el alcance del panel](docs/DASHBOARD.es.md). La CI y la validación en dispositivos físicos de estos cambios están pendientes.
 
 ## Funciones actuales
 
