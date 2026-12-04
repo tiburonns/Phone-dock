@@ -46,3 +46,5 @@ Record device/OS/build revision and pass/fail results for each hardware-dependen
 - Test the App Shortcut phrase through Siri and the Shortcuts app, with the app closed and already open; it must navigate to Dashboard without sending a remote command or bypassing pairing.
 - Switch English, Español and Follow system; verify dashboard labels and accessibility labels.
 - Check Dynamic Type, VoiceOver, compact iPhone heights, iPad split/resizable widths and light/dark appearance.
+
+- Select Dashboard in portrait, rotate iPhone to landscape and confirm Dashboard remains visible; select Dock and confirm the existing landscape Quick Dock returns.
