@@ -12,7 +12,6 @@ enum MobileTab: Hashable {
 }
 
 struct MobileRootView: View {
-    // Observe locale changes for computed, non-LocalizedStringKey labels as well.
     @Environment(\.locale) private var appLocale
     @Environment(\.dockStyle) private var style
     @Environment(\.scenePhase) private var scenePhase
@@ -205,6 +204,8 @@ struct MobileDashboardView: View {
                         widgetContent(widget)
                     }
                 }
+
+                HostTelemetrySection(telemetry: connection.macState.telemetry, isConnected: connection.isConnected)
 
                 if !connection.isConnected {
                     Label(
