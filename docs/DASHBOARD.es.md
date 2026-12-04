@@ -77,3 +77,7 @@ El panel Android original cubre bastante más que la monitorización. Este inven
 - Probar reconexión LAN, varios hosts, suspensión/reactivación de iOS, consumo de batería, límites de memoria e interoperabilidad en ambas plataformas de escritorio.
 
 El panel sigue disponible en ambas orientaciones del iPad. La vista Quick Dock de pantalla completa en horizontal se conserva solo para iPhone, para que al girar la tablet no desaparezca el panel.
+
+## Proyecto de referencia
+
+La investigación de funciones toma como referencia el repositorio público [PhoneBox](https://github.com/ersinkoc/phonebox). Esta implementación de Phone Dock es nativa en SwiftUI y reutiliza el protocolo, agentes, identidad visual y modelo de seguridad propios de Phone Dock; no incrusta ni copia los assets del panel Android de PhoneBox.
