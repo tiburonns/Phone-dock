@@ -30,7 +30,7 @@ Brightness remains optional because some computers/displays do not report a cont
 
 ## Validation status
 
-Source-level changes are committed on the feature branch. A successful Xcode build, simulator run, physical-device run and end-to-end agent test have not been performed in this environment. Do not treat this increment as a TestFlight-ready release.
+CI passed on source revision `76bdf141` for XcodeGen project regeneration, macOS core tests, iOS Simulator and iPhoneOS Release builds, macOS Release build, Windows core/build and protocol interoperability. Later refinements to iPad/iPhone rotation, offline placeholders and localization are awaiting a fresh CI run. No physical iPhone/iPad or end-to-end host validation has been performed. Do not treat this increment as TestFlight-ready.
 
 
 ## iOS-native integration beyond the Android client
