@@ -297,3 +297,7 @@
 "No recent apps reported" = "No hay apps recientes";
 "Widget order" = "Orden de widgets";
 "Dashboard layout" = "Diseño del panel";
+
+"Open Phone Dock Dashboard" = "Abrir panel de Phone Dock";
+"Opens the native computer dashboard in Phone Dock." = "Abre el panel nativo del ordenador en Phone Dock.";
+"Open Dashboard" = "Abrir panel";
