@@ -81,3 +81,5 @@ The dashboard remains available in both orientations on iPad. The existing lands
 ## Reference project
 
 Feature research is based on the public [PhoneBox repository](https://github.com/ersinkoc/phonebox). This Phone Dock implementation is native SwiftUI and reuses Phone Dock's own protocol, agents, visual identity and security model; it does not embed or copy PhoneBox's Android panel assets.
+
+On iPhone, the established landscape Quick Dock remains the default. If Dashboard is already selected (or opened through the Siri shortcut), the native dashboard stays visible after rotation.
