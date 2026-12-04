@@ -32,3 +32,16 @@ CI es necesario pero no suficiente: Phone Dock depende de dispositivos físicos,
 ## Evidencia
 
 Registra dispositivo, OS, revisión/build y resultado por ruta dependiente de hardware. No marques una release como validada físicamente usando sólo simulador o CI.
+
+## Aceptación del panel nativo
+
+- En iPhone vertical, comprueba que las pestañas Dock, Panel, Controls, Devices y Settings sigan accesibles.
+- Gira el iPhone a horizontal y confirma que continúa apareciendo el Quick Dock horizontal existente.
+- En iPad, confirma que el Panel sigue disponible en vertical y horizontal.
+- Empareja con una Mac y verifica conexión, app activa, audio, brillo, apps recientes y acciones rápidas.
+- Desconecta y confirma que los valores de ejemplo no se presenten como volumen/brillo en vivo y que las acciones remotas queden deshabilitadas.
+- Activa/desactiva cada widget, confirma que siempre quede al menos uno, cambia el orden y reinicia para verificar persistencia local.
+- Prueba silenciar/activar sonido, pasos de brillo, abrir apps recientes, copy/paste, minimizar y pantalla completa.
+- Prueba la frase App Shortcut con Siri y la app Atajos, tanto con la app cerrada como abierta; debe navegar al Panel sin enviar comandos remotos ni evitar el pairing.
+- Cambia entre English, Español y Seguir sistema; valida textos y etiquetas de accesibilidad.
+- Revisa Dynamic Type, VoiceOver, alturas compactas de iPhone, anchos redimensionables de iPad y apariencia clara/oscura.
