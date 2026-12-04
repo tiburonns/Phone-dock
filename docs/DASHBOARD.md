@@ -23,7 +23,7 @@ Brightness remains optional because some computers/displays do not report a cont
 
 1. **Implemented:** add an optional telemetry object to authenticated protocol v3 state responses; older payloads still decode and older clients can ignore the added fields.
 2. **Initial collectors implemented:** macOS CPU, physical memory and home-volume storage; Windows CPU, physical memory, system-drive storage and aggregate network rates.
-3. **Next:** bounded history, sampling controls, source metadata, freshness policy and privacy controls.
+3. **Implemented:** the iOS dashboard keeps a rolling in-memory window of up to 60 host samples and draws compact CPU, memory, storage and network sparklines. The history is not persisted. **Next:** configurable sampling, source metadata, freshness policy and privacy controls.
 4. **Next:** GPU-provider adapters (including AMD where supported) and temperature sensors; report unavailable until a reliable provider exists.
 5. **Implemented:** macOS network throughput from active non-loopback interfaces. **Next:** native charts, alert rules, configurable refresh rates and Shortcuts/App Intents actions.
 6. **Implemented in this increment:** English/Spanish labels and compatibility tests for legacy state payloads and optional telemetry fields.
