@@ -254,3 +254,45 @@
 "Describe your report" = "Describe your report";
 "Continue in email" = "Continue in email";
 "Your email app opens a draft. Review and send it there." = "Your email app opens a draft. Review and send it there.";
+
+/* Native dashboard */
+"Dashboard" = "Dashboard";
+"Active App" = "Active App";
+"Audio" = "Audio";
+"Recent Apps" = "Recent Apps";
+"Quick Actions" = "Quick Actions";
+"Your computer, at a glance." = "Your computer, at a glance.";
+"A live overview of the controls Phone Dock currently exposes." = "A live overview of the controls Phone Dock currently exposes.";
+"Connect to a computer to populate live information." = "Connect to a computer to populate live information.";
+"Customize dashboard" = "Customize dashboard";
+"Connected" = "Connected";
+"No active app reported" = "No active app reported";
+"Reported by the computer" = "Reported by the computer";
+"Waiting for connection" = "Waiting for connection";
+"Brightness unavailable" = "Brightness unavailable";
+"This computer did not report a brightness value." = "This computer did not report a brightness value.";
+"No recent apps reported" = "No recent apps reported";
+"Widget order" = "Widget order";
+"Dashboard layout" = "Dashboard layout";
+
+"Open Phone Dock Dashboard" = "Open Phone Dock Dashboard";
+"Opens the native computer dashboard in Phone Dock." = "Opens the native computer dashboard in Phone Dock.";
+"Open Dashboard" = "Open Dashboard";
+
+"Connect to view volume" = "Connect to view volume";
+"Connect to view brightness" = "Connect to view brightness";
+
+"Open %@ dashboard" = "Open %@ dashboard";
+"Show my computer dashboard in %@" = "Show my computer dashboard in %@";
+
+/* Host telemetry */
+"System telemetry" = "System telemetry";
+"Stale" = "Stale";
+"Connect to a computer to view system metrics." = "Connect to a computer to view system metrics.";
+"Waiting for the host to report telemetry." = "Waiting for the host to report telemetry.";
+"Last sample: %@" = "Last sample: %@";
+"CPU" = "CPU";
+"Memory" = "Memory";
+"Storage" = "Storage";
+"Network" = "Network";
+"GPU" = "GPU";

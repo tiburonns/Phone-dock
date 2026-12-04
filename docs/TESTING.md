@@ -33,3 +33,18 @@ CI is necessary but not sufficient for Phone Dock because several features depen
 ## Release evidence
 
 Record device/OS/build revision and pass/fail results for each hardware-dependent path. Do not call a release hardware-validated based only on simulator or CI results.
+
+## Native dashboard acceptance
+
+- On iPhone portrait, verify Dock, Dashboard, Controls, Devices and Settings tabs remain reachable.
+- Rotate iPhone to landscape and confirm the existing landscape Quick Dock still appears.
+- On iPad, verify Dashboard remains available in portrait and landscape.
+- Disconnect and confirm placeholder values are not presented as live volume/brightness; remote actions are disabled.
+- Disconnect and confirm placeholder values are not presented as live volume/brightness; remote actions are disabled.
+- Toggle every widget individually, verify at least one must remain visible, reorder cards and relaunch to confirm local persistence.
+- Verify mute/unmute, brightness step controls, recent-app launch, copy/paste, minimize and full-screen actions.
+- Test the App Shortcut phrase through Siri and the Shortcuts app, with the app closed and already open; it must navigate to Dashboard without sending a remote command or bypassing pairing.
+- Switch English, Español and Follow system; verify dashboard labels and accessibility labels.
+- Check Dynamic Type, VoiceOver, compact iPhone heights, iPad split/resizable widths and light/dark appearance.
+
+- Select Dashboard in portrait, rotate iPhone to landscape and confirm Dashboard remains visible; select Dock and confirm the existing landscape Quick Dock returns.

@@ -18,6 +18,10 @@ Windows es todavía una preview: la interoperabilidad del protocolo está cubier
 
 iPhone/iPad, Mac y Windows admiten **Seguir sistema**, **English** y **Español**. La preferencia se guarda por dispositivo y no reinicia Dock, navegación, apariencia ni credenciales de pairing.
 
+## Preview del panel nativo
+
+La rama `feat/phonebox-native-dashboard` incorpora un panel SwiftUI configurable con tarjetas de conexión, app activa, volumen, brillo, apps recientes y acciones rápidas, además de una sección de telemetría en vivo. macOS informa CPU, memoria y almacenamiento del volumen del directorio personal; Windows informa CPU, memoria, almacenamiento de la unidad del sistema y tráfico agregado de red. Los sensores de GPU y temperatura siguen no disponibles, y macOS también recopila tráfico de red de interfaces activas que no sean loopback. La telemetría es un campo opcional en las respuestas de estado autenticadas del protocolo v3 para conservar compatibilidad con estados antiguos. Consulta [el alcance del panel](docs/DASHBOARD.es.md). La CI y la validación en dispositivos físicos de estos cambios están pendientes.
+
 ## Funciones actuales
 
 - Quick Dock horizontal de tres páginas con acciones, emojis y controles.
@@ -74,3 +78,7 @@ CI cubre build, pruebas deterministas de protocolo e integración. La aceptació
 ## Marca
 
 Phone Dock usa identidad propia. Los assets Aurora están en `Resources/Brand/PhoneDock/`; consulta [BRAND.es.md](Resources/Brand/PhoneDock/BRAND.es.md).
+
+
+
+El panel nativo también registra un App Shortcut/frase de Siri para abrirlo directamente. No evita el emparejamiento ni ejecuta comandos remotos. Las siguientes funciones propias de iOS y los límites de segundo plano están documentados en [docs/DASHBOARD.es.md](docs/DASHBOARD.es.md).

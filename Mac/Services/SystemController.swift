@@ -26,6 +26,8 @@ final class SystemController {
         }
     }
 
+    private let telemetryCollector = HostTelemetryCollector()
+
     func execute(_ command: RemoteCommand) async throws {
         switch command {
         case .launchApp(let bundleIdentifier), .launchNewInstance(let bundleIdentifier):
@@ -65,7 +67,8 @@ final class SystemController {
             volume: (try? readVolume()) ?? 0,
             isMuted: (try? readMuted()) ?? false,
             brightness: try? readBrightness(),
-            frontmostApplication: NSWorkspace.shared.frontmostApplication?.localizedName
+            frontmostApplication: NSWorkspace.shared.frontmostApplication?.localizedName,
+            telemetry: telemetryCollector.sample()
         )
     }
 
@@ -237,5 +240,133 @@ final class SystemController {
         } else {
             AXUIElementSetAttributeValue(window as! AXUIElement, "AXFullScreen" as CFString, true as CFBoolean)
         }
+    }
+}
+
+import Darwin
+import Foundation
+
+@MainActor
+final class HostTelemetryCollector {
+    private var previousCPUTicks: (idle: UInt64, total: UInt64)?
+    private var previousNetworkCounters: (received: UInt64, transmitted: UInt64, uptime: TimeInterval)?
+
+    func sample() -> SystemTelemetry {
+        let cpu = cpuUsage()
+        let memory = memoryUsage()
+        let disk = diskUsage()
+        let network = networkUsage()
+        return SystemTelemetry(
+            sampledAt: Int64(Date().timeIntervalSince1970),
+            cpuUsagePercent: cpu,
+            memoryUsedBytes: memory.used,
+            memoryTotalBytes: memory.total,
+            diskUsedBytes: disk.used,
+            diskTotalBytes: disk.total,
+            networkReceiveBytesPerSecond: network.receive,
+            networkTransmitBytesPerSecond: network.transmit,
+            gpuUsagePercent: nil
+        )
+    }
+
+    /// Reads byte counters from active non-loopback interfaces. The first sample
+    /// establishes a baseline; rates become available on the next sample.
+    private func networkUsage() -> (receive: Double?, transmit: Double?) {
+        var firstInterface: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&firstInterface) == 0, let firstInterface else {
+            return (nil, nil)
+        }
+        defer { freeifaddrs(firstInterface) }
+
+        var received: UInt64 = 0
+        var transmitted: UInt64 = 0
+        var foundInterface = false
+        var current = firstInterface
+
+        while true {
+            let item = current.pointee
+            if let address = item.ifa_addr,
+               Int32(address.pointee.sa_family) == AF_LINK,
+               let data = item.ifa_data,
+               (item.ifa_flags & IFF_UP) != 0,
+               (item.ifa_flags & IFF_LOOPBACK) == 0 {
+                let counters = data.assumingMemoryBound(to: if_data.self).pointee
+                received &+= UInt64(counters.ifi_ibytes)
+                transmitted &+= UInt64(counters.ifi_obytes)
+                foundInterface = true
+            }
+            guard let next = item.ifa_next else { break }
+            current = next
+        }
+
+        guard foundInterface else { return (nil, nil) }
+        let now = ProcessInfo.processInfo.systemUptime
+        defer { previousNetworkCounters = (received, transmitted, now) }
+        guard let previous = previousNetworkCounters,
+              now > previous.uptime,
+              received >= previous.received,
+              transmitted >= previous.transmitted else {
+            return (nil, nil)
+        }
+
+        let elapsed = now - previous.uptime
+        return (
+            SystemTelemetry.bytesPerSecond(current: received, previous: previous.received, elapsed: elapsed),
+            SystemTelemetry.bytesPerSecond(current: transmitted, previous: previous.transmitted, elapsed: elapsed)
+        )
+    }
+
+    private func cpuUsage() -> Double? {
+        var info = host_cpu_load_info_data_t()
+        var count = mach_msg_type_number_t(
+            MemoryLayout<host_cpu_load_info_data_t>.size / MemoryLayout<integer_t>.size
+        )
+        let result = withUnsafeMutablePointer(to: &info) { pointer in
+            pointer.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                host_statistics(mach_host_self(), HOST_CPU_LOAD_INFO, $0, &count)
+            }
+        }
+        guard result == KERN_SUCCESS else { return nil }
+
+        let user = UInt64(info.cpu_ticks.0)
+        let system = UInt64(info.cpu_ticks.1)
+        let idle = UInt64(info.cpu_ticks.2)
+        let nice = UInt64(info.cpu_ticks.3)
+        let total = user &+ system &+ idle &+ nice
+        defer { previousCPUTicks = (idle, total) }
+        guard let previous = previousCPUTicks else { return nil }
+        let totalDelta = total &- previous.total
+        let idleDelta = idle &- previous.idle
+        guard totalDelta > 0, idleDelta <= totalDelta else { return nil }
+        return min(100, max(0, Double(totalDelta - idleDelta) / Double(totalDelta) * 100))
+    }
+
+    private func memoryUsage() -> (used: UInt64?, total: UInt64?) {
+        let total = ProcessInfo.processInfo.physicalMemory
+        var stats = vm_statistics64_data_t()
+        var count = mach_msg_type_number_t(
+            MemoryLayout<vm_statistics64_data_t>.size / MemoryLayout<integer_t>.size
+        )
+        let result = withUnsafeMutablePointer(to: &stats) { pointer in
+            pointer.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                host_statistics64(mach_host_self(), HOST_VM_INFO64, $0, &count)
+            }
+        }
+        guard result == KERN_SUCCESS else { return (nil, total) }
+        var pageSize: vm_size_t = 0
+        guard host_page_size(mach_host_self(), &pageSize) == KERN_SUCCESS else {
+            return (nil, total)
+        }
+        let availablePages = UInt64(stats.free_count &+ stats.inactive_count)
+        let available = availablePages &* UInt64(pageSize)
+        return (total > available ? total - available : 0, total)
+    }
+
+    private func diskUsage() -> (used: UInt64?, total: UInt64?) {
+        guard let values = try? FileManager.default.attributesOfFileSystem(forPath: NSHomeDirectory()),
+              let total = (values[.systemSize] as? NSNumber)?.uint64Value,
+              let free = (values[.systemFreeSize] as? NSNumber)?.uint64Value,
+              total >= free else { return (nil, nil) }
+        return (total - free, total)
     }
 }

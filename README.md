@@ -44,6 +44,10 @@ Open **Settings → Bugs, comments & suggestions** on iPhone/iPad or Mac to prep
 
 The current `main` branch is **0.3.5 (build 7)** and uses authenticated wire protocol **v3** with stable Keychain-backed client IDs plus a persistent authenticated host identity on macOS and Windows. Build/update the iPhone/iPad and desktop companion from the same revision when testing `main`. The published 0.3.3 downloads remain unchanged.
 
+## Native dashboard preview
+
+A new SwiftUI dashboard is being developed on the `feat/phonebox-native-dashboard` branch. It adds configurable native cards for connection status, active app, volume, brightness, recent apps and quick actions, plus a live telemetry section. macOS currently reports CPU, memory and home-volume storage; Windows reports CPU, memory, system-drive storage and aggregate network throughput. GPU and temperature sensors remain unavailable, and macOS now collects network throughput from active non-loopback interfaces. Telemetry is an optional field in authenticated protocol v3 state responses, preserving compatibility with older state payloads. See [the dashboard scope](docs/DASHBOARD.md). CI and physical-device validation for the latest telemetry changes are pending.
+
 ## Included now
 
 - Rotate iPhone or iPad horizontally for a focused three-page controller: icon-only Quick Dock in the center, frequently used emojis to the right-swipe side, and copy/window actions plus volume and brightness to the left-swipe side. Emoji order adapts locally to usage; portrait navigation remains unchanged.
@@ -145,3 +149,7 @@ Phone Dock intentionally uses its own name and system symbols. Choclift and its 
 The current app-icon master lives at `Resources/Brand/PhoneDock/AppIcon-Source.png`. The same folder keeps the earlier transparent horizontal `Wordmark.png` as a legacy asset, and `BRAND.md` records the current icon prompt. The previous source remains archived at `Resources/Brand/CocoaLift-AppIcon-Source.png`.
 
 Run `swift script/generate_app_icons.swift` to export an opaque iOS icon and rounded macOS icons with transparent exterior margins. The Mac app uses the new identity in its sidebar, overview, About screen, and quick menu-bar panel, while preserving native sidebar selection, keyboard access, and shared appearance preferences.
+
+
+
+The native dashboard also registers an iOS App Shortcut / Siri phrase to open the dashboard directly. It does not bypass pairing or execute remote commands. Further iOS-first opportunities and background limitations are documented in [docs/DASHBOARD.md](docs/DASHBOARD.md).

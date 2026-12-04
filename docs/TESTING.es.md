@@ -32,3 +32,22 @@ CI es necesario pero no suficiente: Phone Dock depende de dispositivos físicos,
 ## Evidencia
 
 Registra dispositivo, OS, revisión/build y resultado por ruta dependiente de hardware. No marques una release como validada físicamente usando sólo simulador o CI.
+
+## Aceptación del panel nativo
+
+- En iPhone vertical, comprueba que las pestañas Dock, Panel, Controls, Devices y Settings sigan accesibles.
+- Gira el iPhone a horizontal y confirma que continúa apareciendo el Quick Dock horizontal existente.
+- En iPad, confirma que el Panel sigue disponible en vertical y horizontal.
+- Empareja con una Mac y verifica conexión, app activa, audio, brillo, apps recientes y acciones rápidas.
+- Empareja con hosts macOS y Windows y verifica CPU, memoria y almacenamiento del volumen del sistema; comprueba el tráfico de red en ambos después de una segunda muestra.
+- Confirma que la primera muestra de CPU/red aparezca como no disponible, no como cero, y que reinicios de contadores o cambios de interfaz no generen tasas negativas.
+- Mantén abierto el panel durante más de 60 actualizaciones; verifica que las gráficas se desplacen dentro de una ventana limitada y que el historial se reinicie al recrear la vista.
+- Espera más de 15 segundos sin una muestra nueva y confirma que aparezca el indicador de datos desactualizados.
+- Desconecta y confirma que los valores de ejemplo no se presenten como volumen/brillo en vivo y que las acciones remotas queden deshabilitadas.
+- Activa/desactiva cada widget, confirma que siempre quede al menos uno, cambia el orden y reinicia para verificar persistencia local.
+- Prueba silenciar/activar sonido, pasos de brillo, abrir apps recientes, copy/paste, minimizar y pantalla completa.
+- Prueba la frase App Shortcut con Siri y la app Atajos, tanto con la app cerrada como abierta; debe navegar al Panel sin enviar comandos remotos ni evitar el pairing.
+- Cambia entre English, Español y Seguir sistema; valida textos y etiquetas de accesibilidad.
+- Revisa Dynamic Type, VoiceOver, alturas compactas de iPhone, anchos redimensionables de iPad y apariencia clara/oscura.
+
+- Selecciona Panel en vertical, gira el iPhone a horizontal y confirma que el Panel permanece visible; selecciona Dock y confirma que vuelve el Quick Dock horizontal.

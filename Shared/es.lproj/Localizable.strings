@@ -277,3 +277,45 @@
 "Describe your report" = "Describe tu reporte";
 "Continue in email" = "Continuar en correo";
 "Your email app opens a draft. Review and send it there." = "Tu app de correo abrirá un borrador. Revísalo y envíalo desde allí.";
+
+/* Panel nativo */
+"Dashboard" = "Panel";
+"Active App" = "App activa";
+"Audio" = "Audio";
+"Recent Apps" = "Apps recientes";
+"Quick Actions" = "Acciones rápidas";
+"Your computer, at a glance." = "Tu ordenador, de un vistazo.";
+"A live overview of the controls Phone Dock currently exposes." = "Vista general en vivo de los controles disponibles en Phone Dock.";
+"Connect to a computer to populate live information." = "Conecta un ordenador para mostrar información en vivo.";
+"Customize dashboard" = "Personalizar panel";
+"Connected" = "Conectado";
+"No active app reported" = "No hay una app activa reportada";
+"Reported by the computer" = "Reportado por el ordenador";
+"Waiting for connection" = "Esperando conexión";
+"Brightness unavailable" = "Brillo no disponible";
+"This computer did not report a brightness value." = "Este ordenador no reportó un valor de brillo.";
+"No recent apps reported" = "No hay apps recientes";
+"Widget order" = "Orden de widgets";
+"Dashboard layout" = "Diseño del panel";
+
+"Open Phone Dock Dashboard" = "Abrir panel de Phone Dock";
+"Opens the native computer dashboard in Phone Dock." = "Abre el panel nativo del ordenador en Phone Dock.";
+"Open Dashboard" = "Abrir panel";
+
+"Connect to view volume" = "Conecta para ver el volumen";
+"Connect to view brightness" = "Conecta para ver el brillo";
+
+"Open %@ dashboard" = "Abrir el panel de %@";
+"Show my computer dashboard in %@" = "Mostrar el panel de mi ordenador en %@";
+
+/* Telemetría del equipo anfitrión */
+"System telemetry" = "Telemetría del sistema";
+"Stale" = "Desactualizado";
+"Connect to a computer to view system metrics." = "Conecta un ordenador para ver las métricas del sistema.";
+"Waiting for the host to report telemetry." = "Esperando las métricas del ordenador.";
+"Last sample: %@" = "Última muestra: %@";
+"CPU" = "CPU";
+"Memory" = "Memoria";
+"Storage" = "Almacenamiento";
+"Network" = "Red";
+"GPU" = "GPU";
