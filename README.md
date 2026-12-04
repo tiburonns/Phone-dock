@@ -46,7 +46,7 @@ The current `main` branch is **0.3.5 (build 7)** and uses authenticated wire pro
 
 ## Native dashboard preview
 
-A new SwiftUI dashboard is being developed on the `feat/phonebox-native-dashboard` branch. It adds configurable native cards for connection status, active app, volume, brightness, recent apps and quick actions. It reuses authenticated protocol v3 and the existing desktop agents. CPU/GPU sensors, temperatures, memory/disk/network telemetry, historical charts and AI-coding integrations are not implemented yet; see [the dashboard scope](docs/DASHBOARD.md). This branch has not yet passed an Xcode build or device validation.
+A new SwiftUI dashboard is being developed on the `feat/phonebox-native-dashboard` branch. It adds configurable native cards for connection status, active app, volume, brightness, recent apps and quick actions. It reuses authenticated protocol v3 and the existing desktop agents. CPU/GPU sensors, temperatures, memory/disk/network telemetry, historical charts and AI-coding integrations are not implemented yet; see [the dashboard scope](docs/DASHBOARD.md). Initial CI validation passed for the simulator, iPhoneOS and desktop builds on an earlier source revision; later refinements are awaiting a fresh CI run. Physical-device validation remains pending.
 
 ## Included now
 
