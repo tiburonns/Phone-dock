@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F6012345678901 /* DashboardLayoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6012345678903 /* DashboardLayoutStore.swift */; };
+		A1B2C3D4E5F6012345678902 /* MobileDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6012345678904 /* MobileDashboardView.swift */; };
 		0008886E5AB68A31084235E9 /* MacState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74627A3D4BEDF7758CF757B2 /* MacState.swift */; };
 		06F4AA127F70FE90BB90E6E2 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42C4905C096FDE752C93D54D /* AboutView.swift */; };
 		12458DBBC885CAFFDF2019A6 /* MacState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74627A3D4BEDF7758CF757B2 /* MacState.swift */; };
@@ -132,9 +134,17 @@
 		E5F9754A75918F52B00D0634 /* MessageFramer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageFramer.swift; sourceTree = "<group>"; };
 		F3882F1BA4BB41CFDC1ACA2A /* CocoaLiftMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CocoaLiftMac.entitlements; sourceTree = "<group>"; };
 		F450D1096B69EB4C9A8525A4 /* MacSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsView.swift; sourceTree = "<group>"; };
+A1B2C3D4E5F6012345678903 /* DashboardLayoutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardLayoutStore.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6012345678904 /* MobileDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileDashboardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		A1B2C3D4E5F6012345678905 /* Models */ = {
+			isa = PBXGroup;
+			children = (A1B2C3D4E5F6012345678903 /* DashboardLayoutStore.swift */,);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		28C09DD8CEC59A59674CA1C9 /* Mac */ = {
 			isa = PBXGroup;
 			children = (
@@ -172,6 +182,7 @@
 				C6D2E27539998CB2DD19B449 /* DeckView.swift */,
 				844B60CEF0CBD76BA21B9170 /* LandscapeQuickDockView.swift */,
 				15084FB2E13EB9BD24927167 /* MobileDevicesView.swift */,
+				A1B2C3D4E5F6012345678904 /* MobileDashboardView.swift */,
 				8892D5F6748BB339F0C762EF /* MobileRootView.swift */,
 				706316157B309ABA8ECE1AFE /* MobileSettingsView.swift */,
 			);
@@ -295,6 +306,7 @@
 				8020702D998D8AA9807E5D54 /* Info.plist */,
 				5B0EEF511CB47077D3EAE8AA /* App */,
 				D58FEB23318D041C96547147 /* Services */,
+				A1B2C3D4E5F6012345678905 /* Models */,
 				44C7058E1E034B2F7BBAB535 /* Views */,
 			);
 			path = Mobile;
@@ -519,6 +531,8 @@
 				0008886E5AB68A31084235E9 /* MacState.swift in Sources */,
 				13AFE64057F88A7392F5BF48 /* MessageFramer.swift in Sources */,
 				C1F041DBC214379BED20A260 /* MobileConnectionStore.swift in Sources */,
+				A1B2C3D4E5F6012345678901 /* DashboardLayoutStore.swift in Sources */,
+				A1B2C3D4E5F6012345678902 /* MobileDashboardView.swift in Sources */,
 				549C95BF955F90A2ED5AA45A /* MobileDevicesView.swift in Sources */,
 				DED85BCC605DC2F413A41D43 /* MobileRootView.swift in Sources */,
 				4ECEE1D54E48988A8531CDD6 /* MobileSettingsView.swift in Sources */,
