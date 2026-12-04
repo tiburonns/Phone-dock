@@ -201,7 +201,7 @@ private struct DashboardCard<Content: View>: View {
     @Environment(\.dockStyle) private var style
     let title: String
     let symbol: String
-    @ViewBuilder let content: Content
+    let content: Content
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
