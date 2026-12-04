@@ -497,6 +497,7 @@ struct HostTelemetrySection: View {
     let telemetry: SystemTelemetry?
     let isConnected: Bool
 
+    @State private var history: [TelemetrySample] = []
     private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
 
     var body: some View {
@@ -519,10 +520,10 @@ struct HostTelemetrySection: View {
                     .foregroundStyle(.secondary)
             } else if let telemetry {
                 LazyVGrid(columns: columns, spacing: 10) {
-                    metricCard("CPU", symbol: "cpu", value: percentage(telemetry.cpuUsagePercent))
-                    metricCard("Memory", symbol: "memorychip", value: memoryText(used: telemetry.memoryUsedBytes, total: telemetry.memoryTotalBytes))
-                    metricCard("Storage", symbol: "internaldrive", value: memoryText(used: telemetry.diskUsedBytes, total: telemetry.diskTotalBytes))
-                    metricCard("Network", symbol: "network", value: networkText(receive: telemetry.networkReceiveBytesPerSecond, transmit: telemetry.networkTransmitBytesPerSecond))
+                    metricCard("CPU", symbol: "cpu", value: percentage(telemetry.cpuUsagePercent), trend: history.compactMap(\.cpu))
+                    metricCard("Memory", symbol: "memorychip", value: memoryText(used: telemetry.memoryUsedBytes, total: telemetry.memoryTotalBytes), trend: history.compactMap(\.memoryPercent))
+                    metricCard("Storage", symbol: "internaldrive", value: memoryText(used: telemetry.diskUsedBytes, total: telemetry.diskTotalBytes), trend: history.compactMap(\.storagePercent))
+                    metricCard("Network", symbol: "network", value: networkText(receive: telemetry.networkReceiveBytesPerSecond, transmit: telemetry.networkTransmitBytesPerSecond), trend: history.compactMap(\.networkBytesPerSecond))
                     metricCard("GPU", symbol: "cpu", value: percentage(telemetry.gpuUsagePercent))
                 }
                 let sampledAt = Date(timeIntervalSince1970: Double(telemetry.sampledAt))
@@ -537,9 +538,39 @@ struct HostTelemetrySection: View {
         }
         .padding(14)
         .dockPanel()
+        .onAppear(perform: recordSample)
+        .onChange(of: telemetry?.sampledAt) { _, _ in recordSample() }
     }
 
-    private func metricCard(_ title: String, symbol: String, value: String) -> some View {
+    private func recordSample() {
+        guard let telemetry,
+              history.last?.sampledAt != telemetry.sampledAt else { return }
+        let memory = fraction(used: telemetry.memoryUsedBytes, total: telemetry.memoryTotalBytes)
+        let storage = fraction(used: telemetry.diskUsedBytes, total: telemetry.diskTotalBytes)
+        let network: Double? = {
+            guard let receive = telemetry.networkReceiveBytesPerSecond,
+                  let transmit = telemetry.networkTransmitBytesPerSecond,
+                  receive.isFinite, transmit.isFinite else { return nil }
+            return max(0, receive) + max(0, transmit)
+        }()
+        history.append(TelemetrySample(
+            sampledAt: telemetry.sampledAt,
+            cpu: telemetry.cpuUsagePercent.flatMap { $0.isFinite ? min(100, max(0, $0)) : nil },
+            memoryPercent: memory,
+            storagePercent: storage,
+            networkBytesPerSecond: network
+        ))
+        if history.count > 60 {
+            history.removeFirst(history.count - 60)
+        }
+    }
+
+    private func fraction(used: UInt64?, total: UInt64?) -> Double? {
+        guard let used, let total, total > 0 else { return nil }
+        return min(100, Double(used) / Double(total) * 100)
+    }
+
+    private func metricCard(_ title: String, symbol: String, value: String, trend: [Double] = []) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             Label(localized(title), systemImage: symbol)
                 .font(.caption.weight(.semibold))
@@ -550,6 +581,11 @@ struct HostTelemetrySection: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+            if trend.count > 1 {
+                TelemetrySparkline(values: trend)
+                    .frame(height: 20)
+                    .accessibilityHidden(true)
+            }
         }
         .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
         .padding(10)
@@ -571,5 +607,36 @@ struct HostTelemetrySection: View {
             return localized("Unavailable")
         }
         return "↓ \(ByteCountFormatter.string(fromByteCount: Int64(max(0, receive)), countStyle: .memory))/s  ↑ \(ByteCountFormatter.string(fromByteCount: Int64(max(0, transmit)), countStyle: .memory))/s"
+    }
+}
+
+private struct TelemetrySample {
+    let sampledAt: Int64
+    let cpu: Double?
+    let memoryPercent: Double?
+    let storagePercent: Double?
+    let networkBytesPerSecond: Double?
+}
+
+private struct TelemetrySparkline: View {
+    let values: [Double]
+
+    var body: some View {
+        GeometryReader { geometry in
+            Path { path in
+                guard values.count > 1,
+                      let minimum = values.min(),
+                      let maximum = values.max() else { return }
+                let range = maximum - minimum
+                for (index, value) in values.enumerated() {
+                    let x = geometry.size.width * CGFloat(index) / CGFloat(values.count - 1)
+                    let normalized = range > 0 ? (value - minimum) / range : 0.5
+                    let y = geometry.size.height * (1 - CGFloat(normalized))
+                    let point = CGPoint(x: x, y: y)
+                    if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
+                }
+            }
+            .stroke(.tint, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
+        }
     }
 }
