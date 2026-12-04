@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import Combine
+import AppIntents
 
 enum MobileTab: Hashable {
     case bar
@@ -14,6 +15,7 @@ struct MobileRootView: View {
     // Observe locale changes for computed, non-LocalizedStringKey labels as well.
     @Environment(\.locale) private var appLocale
     @Environment(\.dockStyle) private var style
+    @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var connection: MobileConnectionStore
     @State private var selectedTab: MobileTab = .bar
 
@@ -55,6 +57,16 @@ struct MobileRootView: View {
                 connection.refreshState()
             }
         }
+        .onAppear { openDashboardIfRequested() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { openDashboardIfRequested() }
+        }
+    }
+
+    private func openDashboardIfRequested() {
+        guard UserDefaults.standard.bool(forKey: "phoneDock.openDashboardOnLaunch") else { return }
+        selectedTab = .dashboard
+        UserDefaults.standard.set(false, forKey: "phoneDock.openDashboardOnLaunch")
     }
 
     private var portraitTabs: some View {
@@ -439,5 +451,31 @@ private struct DashboardLayoutSheet: View {
                 }
             }
         }
+    }
+}
+
+
+struct OpenPhoneDockDashboardIntent: AppIntent {
+    static var title: LocalizedStringResource = "Open Phone Dock Dashboard"
+    static var description = IntentDescription("Opens the native computer dashboard in Phone Dock.")
+    static var openAppWhenRun = true
+
+    func perform() async throws -> some IntentResult {
+        UserDefaults.standard.set(true, forKey: "phoneDock.openDashboardOnLaunch")
+        return .result()
+    }
+}
+
+struct PhoneDockAppShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: OpenPhoneDockDashboardIntent(),
+            phrases: [
+                "Open \\(.applicationName) dashboard",
+                "Show my computer dashboard in \\(.applicationName)"
+            ],
+            shortTitle: "Open Dashboard",
+            systemImageName: "rectangle.grid.2x2.fill"
+        )
     }
 }
