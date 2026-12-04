@@ -12,6 +12,13 @@ struct SystemTelemetry: Codable, Equatable, Sendable {
     var networkReceiveBytesPerSecond: Double?
     var networkTransmitBytesPerSecond: Double?
     var gpuUsagePercent: Double?
+
+    /// Returns nil for counter resets, invalid elapsed time, or unavailable samples.
+    static func bytesPerSecond(current: UInt64, previous: UInt64, elapsed: TimeInterval) -> Double? {
+        guard elapsed.isFinite, elapsed > 0, current >= previous else { return nil }
+        let rate = Double(current - previous) / elapsed
+        return rate.isFinite ? rate : nil
+    }
 }
 
 struct MacState: Codable, Equatable, Sendable {
