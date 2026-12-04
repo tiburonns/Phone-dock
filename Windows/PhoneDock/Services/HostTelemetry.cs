@@ -20,7 +20,7 @@ internal static class HostTelemetry
         var (receiveRate, transmitRate) = ReadNetwork();
         return new JsonObject
         {
-            ["sampledAt"] = now.ToString("O"),
+            ["sampledAt"] = now.ToUnixTimeSeconds(),
             ["cpuUsagePercent"] = cpu is null ? null : JsonValue.Create(Math.Round(cpu.Value, 1)),
             ["memoryUsedBytes"] = memoryUsed is null ? null : JsonValue.Create(memoryUsed.Value),
             ["memoryTotalBytes"] = memoryTotal is null ? null : JsonValue.Create(memoryTotal.Value),
@@ -62,7 +62,7 @@ internal static class HostTelemetry
         try
         {
             var status = new MemoryStatusEx { Length = (uint)Marshal.SizeOf<MemoryStatusEx>() };
-            if (GlobalMemoryStatusEx(ref status))
+            if (GlobalMemoryStatusEx(ref status) && status.TotalPhysical >= status.AvailablePhysical)
                 return (cpu, status.TotalPhysical - status.AvailablePhysical, status.TotalPhysical);
         }
         catch { }
@@ -121,7 +121,7 @@ internal static class HostTelemetry
     [StructLayout(LayoutKind.Sequential)]
     private struct FILETIME { public uint Low; public uint High; }
 
-    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
+    [StructLayout(LayoutKind.Sequential)]
     private struct MemoryStatusEx
     {
         public uint Length, MemoryLoad;
