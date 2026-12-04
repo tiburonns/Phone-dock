@@ -284,3 +284,17 @@
 
 "Open %@ dashboard" = "Open %@ dashboard";
 "Show my computer dashboard in %@" = "Show my computer dashboard in %@";
+
+/* Host telemetry */
+"System telemetry" = "System telemetry";
+"Stale" = "Stale";
+"Live" = "Live";
+"Connect to a computer to view system metrics." = "Connect to a computer to view system metrics.";
+"Waiting for the host to report telemetry." = "Waiting for the host to report telemetry.";
+"Last sample: %@" = "Last sample: %@";
+"CPU" = "CPU";
+"Memory" = "Memory";
+"Storage" = "Storage";
+"Network" = "Network";
+"GPU" = "GPU";
+"Unavailable" = "Unavailable";
