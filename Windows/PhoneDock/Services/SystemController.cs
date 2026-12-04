@@ -21,6 +21,7 @@ public sealed class SystemController(LocalStore store)
         if (displayBrightness.Read() is { } brightness) state["brightness"] = Math.Round(brightness, 4);
         var title = new StringBuilder(512); GetWindowText(GetForegroundWindow(), title, title.Capacity);
         if (title.Length > 0) state["frontmostApplication"] = title.ToString();
+        state["telemetry"] = HostTelemetry.Capture();
         return state;
     }
     private static MMDevice DefaultOutput(MMDeviceEnumerator enumerator) {
