@@ -22,7 +22,7 @@ struct MobileRootView: View {
     var body: some View {
         let _ = appLocale
         GeometryReader { proxy in
-            if proxy.size.width > proxy.size.height {
+            if proxy.size.width > proxy.size.height && UIDevice.current.userInterfaceIdiom == .phone {
                 LandscapeQuickDockView()
             } else {
                 portraitTabs
