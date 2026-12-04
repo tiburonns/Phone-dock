@@ -21,16 +21,16 @@ El brillo es opcional porque algunos equipos o pantallas no reportan un valor co
 
 ## Siguientes incrementos técnicos
 
-1. Definir una instantánea de telemetría versionada y negociación de capacidades sin romper clientes del protocolo v3.
-2. Añadir recolectores para macOS mediante APIs compatibles y para Windows mediante contadores de rendimiento e interfaces documentadas de proveedores de hardware.
-3. Añadir buffers históricos limitados, política de muestreo, marcas de datos obsoletos y controles de privacidad.
-4. Añadir adaptadores de proveedores GPU (incluido AMD cuando sea compatible), sin asumir que todas las GPU exponen los mismos sensores.
-5. Añadir gráficas nativas, reglas de alertas, frecuencias configurables y acciones de Shortcuts/App Intents.
-6. Añadir traducciones y pruebas automatizadas de modelos/UI antes de promover el panel fuera de preview.
+1. **Implementado:** objeto de telemetría opcional en las respuestas de estado autenticadas del protocolo v3; los payloads antiguos siguen decodificándose y los clientes anteriores pueden ignorar los campos añadidos.
+2. **Recolectores iniciales implementados:** CPU, memoria física y almacenamiento del volumen personal en macOS; CPU, memoria física, unidad del sistema y tasas agregadas de red en Windows.
+3. **Siguiente:** historial limitado, controles de muestreo, metadatos de origen, política de vigencia y privacidad.
+4. **Siguiente:** adaptadores de GPU (incluido AMD cuando sea compatible) y sensores de temperatura; no mostrar valores hasta disponer de un proveedor fiable.
+5. **Siguiente:** contadores de red en macOS, gráficas nativas, alertas, frecuencia configurable y acciones de Atajos/App Intents.
+6. **Implementado en este incremento:** etiquetas EN/ES y pruebas de compatibilidad para estados antiguos y campos opcionales de telemetría.
 
 ## Estado de validación
 
-CI pasó en la revisión `76bdf141`: regeneración XcodeGen, pruebas del núcleo macOS, compilaciones Release de iOS Simulator e iPhoneOS, compilación Release de macOS, pruebas/compilación de Windows e interoperabilidad del protocolo. Los ajustes posteriores de rotación iPad/iPhone, valores offline y localización esperan una nueva ejecución de CI. Todavía no se ha validado en un iPhone/iPad físico ni con una prueba integral de los agentes. Este incremento no debe considerarse listo para TestFlight.
+CI pasó en una revisión anterior para XcodeGen, pruebas macOS, builds iOS/macOS Release, Windows e interoperabilidad. La ejecución para la revisión actual de telemetría está en cola/en progreso; no se afirma que estos cambios hayan compilado hasta que termine. No hay validación en iPhone/iPad físico ni prueba integral con hosts macOS/Windows. Este incremento no debe considerarse listo para TestFlight.
 
 
 ## Integración nativa de iOS más allá del cliente Android
