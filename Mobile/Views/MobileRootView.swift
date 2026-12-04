@@ -471,8 +471,8 @@ struct PhoneDockAppShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenPhoneDockDashboardIntent(),
             phrases: [
-                "Open \\(.applicationName) dashboard",
-                "Show my computer dashboard in \\(.applicationName)"
+                "Open \(.applicationName) dashboard",
+                "Show my computer dashboard in \(.applicationName)"
             ],
             shortTitle: "Open Dashboard",
             systemImageName: "rectangle.grid.2x2.fill"
