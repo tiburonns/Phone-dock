@@ -75,3 +75,5 @@ The source project’s Android panel covers more than a monitoring dashboard. Th
 - Process termination, AI approval, macros and other consequential actions require clear confirmation and a narrow allowlist.
 - Make optional integrations opt-in; keep tokens in the platform credential store and never forward secrets to the phone's Web content.
 - Test LAN reconnect, multiple hosts, suspended/resumed iOS behavior, battery impact, memory limits and protocol interoperability on both desktop platforms.
+
+The dashboard remains available in both orientations on iPad. The existing landscape Quick Dock takeover is retained for iPhone only, so it does not hide the iPad dashboard when the tablet is rotated.
