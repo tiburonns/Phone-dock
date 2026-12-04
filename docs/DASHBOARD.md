@@ -15,7 +15,7 @@ The dashboard is built with SwiftUI and uses the existing authenticated Phone Do
 
 ## Current data boundary
 
-The current shared state model only transports volume, mute, brightness and the frontmost application. It does not yet expose CPU/GPU utilization, temperatures, memory pressure, disk health, network throughput, process lists, AI coding sessions, or historical telemetry. Those metrics must not be shown as live until the desktop agents collect them and a versioned protocol extension transports them.
+The shared state now carries an optional `telemetry` object inside the existing authenticated v3 state response. Older clients can ignore the additional JSON fields, and the new iOS model still decodes older host states that omit telemetry. The current collectors report CPU utilization, physical memory use and the home/system volume on macOS; Windows reports CPU, physical memory, the system drive and aggregate network throughput. CPU utilization needs a second sample before a percentage is available. GPU utilization and temperatures are explicitly unavailable on both platforms; network rates are currently unavailable on macOS. Missing samples remain `null` rather than being fabricated. The dashboard marks samples older than 15 seconds as stale.
 
 Brightness remains optional because some computers/displays do not report a controllable value. Recent apps are only available when the desktop companion returns them.
 
