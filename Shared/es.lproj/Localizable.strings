@@ -307,3 +307,17 @@
 
 "Open %@ dashboard" = "Abrir el panel de %@";
 "Show my computer dashboard in %@" = "Mostrar el panel de mi ordenador en %@";
+
+/* Telemetría del equipo anfitrión */
+"System telemetry" = "Telemetría del sistema";
+"Stale" = "Desactualizado";
+"Live" = "En vivo";
+"Connect to a computer to view system metrics." = "Conecta un ordenador para ver las métricas del sistema.";
+"Waiting for the host to report telemetry." = "Esperando las métricas del ordenador.";
+"Last sample: %@" = "Última muestra: %@";
+"CPU" = "CPU";
+"Memory" = "Memoria";
+"Storage" = "Almacenamiento";
+"Network" = "Red";
+"GPU" = "GPU";
+"Unavailable" = "No disponible";
