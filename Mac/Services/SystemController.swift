@@ -249,11 +249,13 @@ import Foundation
 @MainActor
 final class HostTelemetryCollector {
     private var previousCPUTicks: (idle: UInt64, total: UInt64)?
+    private var previousNetworkCounters: (received: UInt64, transmitted: UInt64, uptime: TimeInterval)?
 
     func sample() -> SystemTelemetry {
         let cpu = cpuUsage()
         let memory = memoryUsage()
         let disk = diskUsage()
+        let network = networkUsage()
         return SystemTelemetry(
             sampledAt: Int64(Date().timeIntervalSince1970),
             cpuUsagePercent: cpu,
@@ -261,9 +263,56 @@ final class HostTelemetryCollector {
             memoryTotalBytes: memory.total,
             diskUsedBytes: disk.used,
             diskTotalBytes: disk.total,
-            networkReceiveBytesPerSecond: nil,
-            networkTransmitBytesPerSecond: nil,
+            networkReceiveBytesPerSecond: network.receive,
+            networkTransmitBytesPerSecond: network.transmit,
             gpuUsagePercent: nil
+        )
+    }
+
+    /// Reads byte counters from active non-loopback interfaces. The first sample
+    /// establishes a baseline; rates become available on the next sample.
+    private func networkUsage() -> (receive: Double?, transmit: Double?) {
+        var firstInterface: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&firstInterface) == 0, let firstInterface else {
+            return (nil, nil)
+        }
+        defer { freeifaddrs(firstInterface) }
+
+        var received: UInt64 = 0
+        var transmitted: UInt64 = 0
+        var foundInterface = false
+        var current = firstInterface
+
+        while true {
+            let item = current.pointee
+            if let address = item.ifa_addr,
+               Int32(address.pointee.sa_family) == AF_LINK,
+               let data = item.ifa_data,
+               (item.ifa_flags & IFF_UP) != 0,
+               (item.ifa_flags & IFF_LOOPBACK) == 0 {
+                let counters = data.assumingMemoryBound(to: if_data.self).pointee
+                received &+= UInt64(counters.ifi_ibytes)
+                transmitted &+= UInt64(counters.ifi_obytes)
+                foundInterface = true
+            }
+            guard let next = item.ifa_next else { break }
+            current = next
+        }
+
+        guard foundInterface else { return (nil, nil) }
+        let now = ProcessInfo.processInfo.systemUptime
+        defer { previousNetworkCounters = (received, transmitted, now) }
+        guard let previous = previousNetworkCounters,
+              now > previous.uptime,
+              received >= previous.received,
+              transmitted >= previous.transmitted else {
+            return (nil, nil)
+        }
+
+        let elapsed = now - previous.uptime
+        return (
+            Double(received - previous.received) / elapsed,
+            Double(transmitted - previous.transmitted) / elapsed
         )
     }
 
