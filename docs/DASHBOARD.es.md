@@ -15,7 +15,7 @@ El panel está construido con SwiftUI y utiliza el protocolo autenticado v3 de P
 
 ## Límites actuales de los datos
 
-El modelo compartido actual solo transporta volumen, silencio, brillo y aplicación en primer plano. Todavía no expone uso de CPU/GPU, temperaturas, presión de memoria, estado de discos, tráfico de red, lista de procesos, sesiones de programación con IA ni telemetría histórica. Esos datos no deben mostrarse como métricas en vivo hasta que los agentes de escritorio los recopilen y una extensión versionada del protocolo los transporte.
+El estado compartido ahora incluye un objeto opcional `telemetry` dentro de la respuesta autenticada v3. Los clientes anteriores pueden ignorar los campos JSON adicionales y el nuevo modelo iOS sigue decodificando estados antiguos que no incluyan telemetría. Los recolectores actuales informan uso de CPU, memoria física y volumen del directorio personal en macOS; Windows informa CPU, memoria física, unidad del sistema y tráfico agregado de red. El porcentaje de CPU requiere una segunda muestra. El uso de GPU y las temperaturas se marcan explícitamente como no disponibles en ambas plataformas; las tasas de red todavía no están disponibles en macOS. Los datos ausentes permanecen como `null`, sin inventar valores. El panel marca como desactualizadas las muestras de más de 15 segundos.
 
 El brillo es opcional porque algunos equipos o pantallas no reportan un valor controlable. Las apps recientes solo están disponibles cuando el companion de escritorio las devuelve.
 
