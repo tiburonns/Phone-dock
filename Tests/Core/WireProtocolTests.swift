@@ -383,4 +383,11 @@ func testLegacyStateDecodesWithoutTelemetry() throws {
         XCTAssertEqual(state.telemetry?.sampledAt, 1_800_000_000)
         XCTAssertNil(state.telemetry?.cpuUsagePercent)
     }
+    func testTelemetryNetworkRateRejectsInvalidCounterSamples() {
+        XCTAssertEqual(SystemTelemetry.bytesPerSecond(current: 300, previous: 100, elapsed: 2), 100)
+        XCTAssertNil(SystemTelemetry.bytesPerSecond(current: 90, previous: 100, elapsed: 2))
+        XCTAssertNil(SystemTelemetry.bytesPerSecond(current: 300, previous: 100, elapsed: 0))
+        XCTAssertNil(SystemTelemetry.bytesPerSecond(current: 300, previous: 100, elapsed: .infinity))
+    }
+
 }
