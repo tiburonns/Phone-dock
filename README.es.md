@@ -78,3 +78,7 @@ CI cubre build, pruebas deterministas de protocolo e integración. La aceptació
 ## Marca
 
 Phone Dock usa identidad propia. Los assets Aurora están en `Resources/Brand/PhoneDock/`; consulta [BRAND.es.md](Resources/Brand/PhoneDock/BRAND.es.md).
+
+
+
+El panel nativo también registra un App Shortcut/frase de Siri para abrirlo directamente. No evita el emparejamiento ni ejecuta comandos remotos. Las siguientes funciones propias de iOS y los límites de segundo plano están documentados en [docs/DASHBOARD.es.md](docs/DASHBOARD.es.md).
