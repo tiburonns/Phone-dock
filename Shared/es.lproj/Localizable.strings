@@ -277,3 +277,23 @@
 "Describe your report" = "Describe tu reporte";
 "Continue in email" = "Continuar en correo";
 "Your email app opens a draft. Review and send it there." = "Tu app de correo abrirá un borrador. Revísalo y envíalo desde allí.";
+
+/* Panel nativo */
+"Dashboard" = "Panel";
+"Active App" = "App activa";
+"Audio" = "Audio";
+"Recent Apps" = "Apps recientes";
+"Quick Actions" = "Acciones rápidas";
+"Your computer, at a glance." = "Tu ordenador, de un vistazo.";
+"A live overview of the controls Phone Dock currently exposes." = "Vista general en vivo de los controles disponibles en Phone Dock.";
+"Connect to a computer to populate live information." = "Conecta un ordenador para mostrar información en vivo.";
+"Customize dashboard" = "Personalizar panel";
+"Connected" = "Conectado";
+"No active app reported" = "No hay una app activa reportada";
+"Reported by the computer" = "Reportado por el ordenador";
+"Waiting for connection" = "Esperando conexión";
+"Brightness unavailable" = "Brillo no disponible";
+"This computer did not report a brightness value." = "Este ordenador no reportó un valor de brillo.";
+"No recent apps reported" = "No hay apps recientes";
+"Widget order" = "Orden de widgets";
+"Dashboard layout" = "Diseño del panel";
